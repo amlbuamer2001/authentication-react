@@ -1,0 +1,123 @@
+// header 
+.header {
+  background: #fdfdff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  direction: rtl;
+
+  &.sticky {
+    background: #f5f5fa;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    position: relative;
+  }
+
+  // Logo text
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, $main, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    transition: 0.3s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    span {
+      font-family: "Poppins", sans-serif;
+      letter-spacing: 1px;
+    }
+  }
+
+  // Navigation links
+  .nav_links {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+
+    a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.3s, transform 0.2s;
+
+      &:hover {
+        color: $main;
+        transform: translateY(-2px);
+      }
+
+      &.active {
+        color: $main;
+        font-weight: 600;
+      }
+    }
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      right: -100%;
+      background: #fff;
+      width: 250px;
+      height: 100vh;
+      padding: 2rem;
+      transition: right 0.3s ease;
+      box-shadow: -2px 0 6px rgba(0, 0, 0, 0.1);
+
+      &.open {
+        right: 0;
+      }
+    }
+  }
+
+  // Action buttons
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    button,
+    a {
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      border: none;
+      color: $main;
+      border: 1px solid $main;
+
+      &:hover {
+        color: white;
+        background-color: $main;
+        transform: translateY(-2px);
+      }
+    }
+
+    .toggle_menu {
+      display: none;
+      background: none;
+      color: #333;
+      font-size: 1.4rem;
+      cursor: pointer;
+
+      @media (max-width: 768px) {
+        display: block;
+      }
+    }
+  }
+}
